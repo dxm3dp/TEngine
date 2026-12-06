@@ -1,0 +1,54 @@
+{
+    "name": "RCDriving",
+    "maps": [
+        {
+            "name": "Driving",
+            "id": "2ea239a9-ebd3-4221-9a91-0f9ddbc1d742",
+            "actions": [
+                {
+                    "name": "Steer",
+                    "type": "Value",
+                    "id": "496f29b8-1404-4f35-8b8b-21b107c91b6f",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "DriveAxis",
+                    "type": "Value",
+                    "id": "32cc8aa6-ea8a-4864-8bf0-e560140dc2ab",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "cb2a5d35-75f9-4a31-b39a-d8add83ef115",
+                    "path": "<Gamepad>/leftStick/x",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Steer",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d492a4b7-c090-4c2d-a7f2-0325c6c9c186",
+                    "path": "<Gamepad>/rightStick/y",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "DriveAxis",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
