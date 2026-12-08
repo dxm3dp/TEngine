@@ -865,6 +865,7 @@ GameObject:
   - component: {fileID: 1002035445}
   - component: {fileID: 1002035446}
   - component: {fileID: 1002035447}
+  - component: {fileID: 1002035448}
   m_Layer: 0
   m_Name: Yokomo RD2.0
   m_TagString: Untagged
@@ -933,6 +934,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   drivingActions: {fileID: -944628639613478452, guid: 484f2756e16ba1343bec0c81832ec2d1, type: 3}
   showDebugPanel: 1
+--- !u!114 &1002035448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002035444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4036170d20e923043b451800279c151c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rearLeft: {fileID: 232479412}
+  rearRight: {fileID: 2026921351}
+  maxForwardTorque: 0.09
+  maxReverseTorque: 0.045
+  maxBrakeTorque: 0.09
 --- !u!1 &1087952738
 GameObject:
   m_ObjectHideFlags: 0
