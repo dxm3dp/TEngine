@@ -9,7 +9,6 @@ namespace RC
     public sealed class RCVehicleInput : MonoBehaviour
     {
         [SerializeField] private InputActionAsset drivingActions;
-        [SerializeField] private bool showDebugPanel = true;
         [Tooltip("Seconds for a held keyboard drive key to reach full input.")]
         [SerializeField, Min(0.01f)] private float keyboardRampTime = 0.5f;
 
@@ -28,6 +27,7 @@ namespace RC
 
         public event Action InputCleared;
         public bool HasDevice => activeDevice != null;
+        public string DeviceStatus => hasFocus ? (activeDevice?.displayName ?? "Disconnected") : "Unfocused";
         public RCDriveInput Current { get; private set; }
         public float DriveAxis => Current.Throttle - Current.Brake;
 
@@ -189,21 +189,6 @@ namespace RC
             Current = default;
             waitForDriveKeysReleased = true;
             InputCleared?.Invoke();
-        }
-
-        private void OnGUI()
-        {
-            if (!showDebugPanel)
-                return;
-
-            GUILayout.BeginArea(new Rect(12f, 12f, 265f, 150f), GUI.skin.box);
-            string status = hasFocus ? (activeDevice?.displayName ?? "Disconnected") : "Unfocused";
-            GUILayout.Label($"Input: {status}");
-            GUILayout.Label($"Drive Y: {DriveAxis:F2}");
-            GUILayout.Label($"Steer: {Current.Steer:F2}");
-            GUILayout.Label($"Throttle: {Current.Throttle:F2}");
-            GUILayout.Label($"Brake: {Current.Brake:F2}");
-            GUILayout.EndArea();
         }
     }
 }

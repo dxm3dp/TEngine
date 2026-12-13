@@ -16,6 +16,8 @@ namespace RC
         private Quaternion leftRestRotation;
         private Quaternion rightRestRotation;
 
+        public float ActualSteerAngle => (frontLeft.steerAngle + frontRight.steerAngle) * 0.5f;
+
         private void OnEnable()
         {
             if (frontLeft == null || frontRight == null || frontLeft == frontRight ||
