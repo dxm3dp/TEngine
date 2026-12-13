@@ -114,6 +114,45 @@
                     "isPartOfComposite": true
                 }
             ]
+        },
+        {
+            "name": "Practice",
+            "id": "dac175d7-2e59-4815-b944-e444f030cbfc",
+            "actions": [
+                {
+                    "name": "ResetVehicle",
+                    "type": "Button",
+                    "id": "ef6d0281-0fa0-422f-82fc-59227c85d107",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "787e4acf-565e-4c66-bb6c-efb8145763dc",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ResetVehicle",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "36f2f193-71e2-4460-9a2f-7f0ef34c1177",
+                    "path": "<Gamepad>/buttonNorth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ResetVehicle",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": []

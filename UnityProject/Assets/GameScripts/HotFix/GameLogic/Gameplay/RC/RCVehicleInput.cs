@@ -16,9 +16,15 @@ namespace RC
         private InputActionMap driving;
         private InputAction steerAction;
         private InputAction driveAxisAction;
+        private InputAction resetAction;
         private InputDevice activeDevice;
         private bool hasFocus;
         private bool waitForDriveKeysReleased;
+        private bool waitForNeutral;
+
+        internal bool IsResetting { get; private set; }
+        internal bool CanDrive => HasDevice && !IsResetting && !waitForNeutral;
+        internal bool ResetPressed => hasFocus && resetAction != null && resetAction.WasPressedThisFrame();
 
         public event Action InputCleared;
         public bool HasDevice => activeDevice != null;
@@ -37,6 +43,10 @@ namespace RC
             driving = drivingActions.FindActionMap("Driving", true).Clone();
             steerAction = driving.FindAction("Steer", true);
             driveAxisAction = driving.FindAction("DriveAxis", true);
+
+            resetAction = drivingActions.FindAction("Practice/ResetVehicle", true).Clone();
+            resetAction.Enable();
+
             hasFocus = Application.isFocused;
             InputSystem.onDeviceChange += OnDeviceChange;
         }
@@ -75,13 +85,46 @@ namespace RC
                 }
             }
 
-            if (activeDevice == null)
+            if (activeDevice == null || IsResetting)
                 return;
+
+            if (waitForNeutral)
+            {
+                if (IsActionNeutral(steerAction) && IsActionNeutral(driveAxisAction))
+                {
+                    waitForNeutral = false;
+                    waitForDriveKeysReleased = false;
+                }
+                return;
+            }
 
             float driveAxis = driveAxisAction.ReadValue<float>();
             if (activeDevice is Keyboard)
                 driveAxis = ReadKeyboardDrive(driveAxis);
             Current = new RCDriveInput(steerAction.ReadValue<float>(), driveAxis);
+        }
+
+        // Opposite keyboard bindings can cancel on the axis while both keys are held.
+        private static bool IsActionNeutral(InputAction action)
+        {
+            foreach (var control in action.controls)
+            {
+                if (control is AxisControl axis && !Mathf.Approximately(axis.ReadValue(), 0f))
+                    return false;
+            }
+            return true;
+        }
+
+        internal void BeginReset()
+        {
+            IsResetting = true;
+            waitForNeutral = true;
+            ClearControls();
+        }
+
+        internal void EndReset()
+        {
+            IsResetting = false;
         }
 
         private float ReadKeyboardDrive(float target)
@@ -127,6 +170,9 @@ namespace RC
         {
             InputSystem.onDeviceChange -= OnDeviceChange;
             ClearDevice();
+            resetAction?.Disable();
+            resetAction?.Dispose();
+            resetAction = null;
             driving?.Dispose();
             driving = null;
         }
@@ -135,6 +181,11 @@ namespace RC
         {
             driving?.Disable();
             activeDevice = null;
+            ClearControls();
+        }
+
+        private void ClearControls()
+        {
             Current = default;
             waitForDriveKeysReleased = true;
             InputCleared?.Invoke();

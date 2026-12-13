@@ -37,7 +37,7 @@ namespace RC
 
         private void FixedUpdate()
         {
-            if (!input.HasDevice)
+            if (!input.CanDrive)
                 return;
 
             Vector3 velocity = body.velocity;

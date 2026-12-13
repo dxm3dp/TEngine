@@ -446,7 +446,7 @@ Transform:
   m_GameObject: {fileID: 293301297}
   serializedVersion: 2
   m_LocalRotation: {x: -0.000000013996136, y: 0.9473519, z: -0.32019427, w: -0.000000041410065}
-  m_LocalPosition: {x: 0.65, y: 1.45, z: 1.9}
+  m_LocalPosition: {x: 0.65, y: 2.03, z: 2.66}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -867,6 +867,7 @@ GameObject:
   - component: {fileID: 1002035447}
   - component: {fileID: 1002035448}
   - component: {fileID: 1002035449}
+  - component: {fileID: 1002035450}
   m_Layer: 0
   m_Name: Yokomo RD2.0
   m_TagString: Untagged
@@ -970,6 +971,18 @@ MonoBehaviour:
   leftTireVisual: {fileID: 1355399976}
   rightTireVisual: {fileID: 997656345}
   maxSteerAngle: 30
+--- !u!114 &1002035450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002035444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aadfb6330c81e043b86167c7338009f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1087952738
 GameObject:
   m_ObjectHideFlags: 0
